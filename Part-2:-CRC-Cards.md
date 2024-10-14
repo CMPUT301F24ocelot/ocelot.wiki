@@ -34,3 +34,39 @@
 |Retrieve the list of entrants and their geolocation (if required) from Firebase ||
 |Manage event capacity (limit the number of entrants if set by the organizer)||
 |Store the event poster image||
+
+***
+
+# Entrant
+
+## EntrantActivity
+|Responsibilities| Collaborators |
+|:---|:---|
+| Display entrant’s profile information | EntrantController |
+| Show the list of events the entrant has joined | EventActivity |
+| Allow the entrant to view details about events they have joined | NotificationActivity |
+| Provide options to edit profile or upload profile picture ||
+| Display notifications to the entrant (lottery results, new event invites, etc.)||
+
+## EntrantController
+|Responsibilities| Collaborators |
+|:---|:---|
+|Manage the entrant’s profile (name, email, profile picture).| EntrantActivity |
+|Fetch entrant details from EntrantDB and pass them to EntrantActivity| EntrantDB |
+|Handle logic for joining or leaving events by interacting with EventController| EventController |
+|Update entrant information (profile edits) and send the changes to EntrantDB| NotificationController |
+|Manage the process of receiving and processing notifications||
+
+## EntrantDB
+|Responsibilities| Collaborators |
+|:---|:---|
+| Store entrant data, including profile information, events joined, and notification preferences | EntrantController |
+| Save and update profile pictures in Firebase Firestore | Firebase Firestore |
+| Retrieve data related to entrants’ participation in events ||
+| Store the entrant’s notification preferences (opt-in/opt-out) ||
+
+***
+
+# Organizer
+
+
